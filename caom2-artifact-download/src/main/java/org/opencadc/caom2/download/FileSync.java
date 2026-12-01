@@ -179,14 +179,14 @@ public class FileSync implements Runnable {
             this.schema = (String) daoConfig.get("schema");
             this.daoConfig = daoConfig;
             
-            try {
-                DataSource ds = DBUtil.findJNDIDataSource(fileSyncDS);
-                InitDatabase init = new InitDatabase(ds, database, schema);
-                init.doInit();
-                log.info("initDatabase: " + schema + " OK");
-            } catch (Exception ex) {
-                throw new IllegalStateException("check/init database failed", ex);
-            }
+            //try {
+            //    DataSource ds = DBUtil.findJNDIDataSource(fileSyncDS);
+            //    InitDatabase init = new InitDatabase(ds, database, schema);
+            //    init.doInit();
+            //    log.info("initDatabase: " + schema + " OK");
+            //} catch (Exception ex) {
+            //    throw new IllegalStateException("check/init database failed", ex);
+            //}
 
         } catch (NamingException ne) {
             throw new IllegalStateException("unable to access database: " + daoConfig.get("database"), ne);
