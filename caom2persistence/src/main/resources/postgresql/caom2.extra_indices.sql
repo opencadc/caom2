@@ -1,3 +1,15 @@
+-- key ObsCore fields
+-- partial
+create index i_plane_dpt
+    on <schema>.Plane (dataProductType)
+    where dataProductType is not null
+;
+
+-- partial
+create index i_plane_calib
+    on <schema>.Plane (calibrationLevel)
+    where calibrationLevel is not null
+;
 
 -- position
 create index Plane_position_i1
@@ -16,16 +28,10 @@ create index Plane_energy_ib2
     on <schema>.Plane (energy_bounds_upper)
 ;
 
-create index Plane_energy_irw
-    on <schema>.Plane (energy_restwav)
-where energy_restwav is not null
-;
-
 -- time
 create index Plane_time_ib
     on <schema>.Plane using gist (time_bounds)
 ;
-
 create index Plane_time_ib1
     on <schema>.Plane (time_bounds_lower)
 ;
@@ -66,17 +72,8 @@ create index Observation_i_proposal_id_lower_pattern
     where proposal_id is not null
 ;
 
-create index i_collection_instrument 
-    on <schema>.Observation (collection,instrument_name)
-;
-create index i_telescope_instrument
-    on <schema>.Observation (telescope_name,instrument_name)
-;
 create index i_instrument
     on <schema>.Observation (instrument_name)
-;
-create index i_instrument_pattern
-    on <schema>.Observation (instrument_name varchar_pattern_ops)
 ;
 
 create index i_telescope
@@ -86,15 +83,6 @@ create index i_telescope
 create index i_bandpassName
     on <schema>.Plane (energy_bandpassName)
     where energy_bandpassName is not null
-;
-create index i_bandpassName_pattern
-    on <schema>.Plane (energy_bandpassName varchar_pattern_ops)
-    where energy_bandpassName is not null
-;
-
-create index i_provenance_runid
-    on <schema>.Plane (provenance_runID)
-    where provenance_runID is not null
 ;
 
 create index Plane_i_dataRelease
