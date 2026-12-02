@@ -476,7 +476,7 @@ insert into tap_schema.columns11 (table_name,column_name,description,ucd,utype,u
 ( 'caom2.SIAv1', 'accessURL', 		'access URL for the complete image', 'VOX:Image_AccessReference', NULL, NULL, 'char', '*', 'uri', 1,0,1 ),
 
 -- unsupportable columns
-( 'caom2.SIAv1', 'stc_ref_frame', 	'unsupported', 'VOX:STC_CoordReFrame', NULL, NULL, 'char', '*', NULL, 1,0,1 ),
+( 'caom2.SIAv1', 'stc_ref_frame', 	'unsupported', 'VOX:STC_CoordRefFrame', NULL, NULL, 'char', '*', NULL, 1,0,1 ),
 ( 'caom2.SIAv1', 'stc_coord_proj', 	'unsupported', 'VOX:WCS_CoordProjection', NULL, NULL, 'char', '3', NULL, 1,0,1 ),
 ( 'caom2.SIAv1', 'stc_coord_ref_pix', 	'unsupported', 'VOX:WCS_CoordRefPixel', NULL, NULL, 'double', '*', NULL, 1,0,1 ),
 ( 'caom2.SIAv1', 'stc_coord_ref_val', 	'unsupported', 'VOX:WCS_CoordRefValue', NULL, NULL, 'double', '*', NULL, 1,0,1 ),
