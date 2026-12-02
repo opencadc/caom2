@@ -121,22 +121,17 @@ public class CaomRepoConfig {
     }
     
     public Item getConfig(String collection) {
-        return getConfig(collection, true);
+        return getConfig(collection, false);
     }
     
     public Item getConfig(String collection, boolean doInit) {
+        if (doInit) {
+            throw new RuntimeException("BUG: doInit moved to service-init");
+        }
         Iterator<Item> i = config.iterator();
         while (i.hasNext()) {
             Item item = i.next();
             if (item.collection.equals(collection)) {
-                if (doInit) {
-                    try {
-                        initDB(item);
-                    } catch (Exception ex) {
-                        log.error("CAOM database INIT FAILED", ex);
-                        return null;
-                    }
-                }
                 return item;
             }
         }
@@ -172,27 +167,13 @@ public class CaomRepoConfig {
         @Override
         public Item next() {
             Item ret = iter.next();
-            initDB(ret);
+            //initDB(ret);
             return ret;
         }
 
         @Override
         public void remove() {
             throw new UnsupportedOperationException();
-        }
-    }
-
-    private void initDB(CaomRepoConfig.Item i) {
-        if (PostgreSQLGenerator.class.equals(i.getSqlGenerator())) {
-            try {
-                DataSource ds = DBUtil.findJNDIDataSource(i.getDataSourceName());
-                // in PG we do not need to specify database name as it is set in DataSource JDBC URL
-                //InitDatabase init = new InitDatabase(ds, i.getDatabase(), i.getSchema());
-                InitDatabase init = new InitDatabase(ds, null, i.getSchema());
-                init.doInit();
-            } catch (NamingException ex) {
-                throw new RuntimeException("CONFIG: failed to connect to database", ex);
-            }
         }
     }
 
