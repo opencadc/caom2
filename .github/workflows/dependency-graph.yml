@@ -3,39 +3,20 @@ name: Update Dependency Graph
 on:
   push:
     branches:
-      - caom25 
+      - main
   workflow_dispatch: # Lets you trigger a test run manually in the Actions tab
 
 permissions:
   contents: write # Required to upload snapshots to GitHub's Dependency Graph API
 
 jobs:
-  submit-dependencies:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        # subdirectories with production java code
-        project:
-          - caom2
-          - caom2-compute
-          - caom2-db
-          - torkeep
-          - argus
-
-    steps:
-    - uses: opencadc/.github/.github/actions/setup-gradle-env@main
-      with:
-        java-version: 11
-
-      # 2. Links the root Gradle wrapper into the standalone subdirectory
-    - name: Link root Gradle wrapper into ${{ matrix.project }}
-      run: |
-          ln -sf "$GITHUB_WORKSPACE/gradlew" "${{ matrix.project }}/gradlew"
-          ln -sfn "$GITHUB_WORKSPACE/gradle" "${{ matrix.project }}/gradle"
-
-      # 3. Resolves and uploads the dependency graph using your root wrapper
-    - name: Submit dependencies for ${{ matrix.project }}
-      uses: gradle/actions/dependency-submission@v4
-      with:
-          build-root-directory: ${{ matrix.project }}
+  dependency-graph:
+    if: github.repository_owner == 'opencadc' || github.event_name == 'workflow_dispatch'
+    uses: opencadc/.github/.github/workflows/reusable-dependency-graph.yml@main
+    with:
+      projects: >-
+        [
+            "caom2", "caom2-compute", "caom2-db", 
+            "torkeep", 
+            "argus"
+        ]
