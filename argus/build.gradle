@@ -37,7 +37,7 @@ dependencies {
     implementation 'org.opencadc:cadc-dali-parquet:[0.5.3,)'
     implementation 'org.opencadc:cadc-uws-server:[1.2.22,)'
     implementation 'org.opencadc:cadc-tap-schema:[1.2.16,)'
-    implementation 'org.opencadc:cadc-tap-server:[1.1.38,)'
+    implementation 'org.opencadc:cadc-tap-server:[1.1.41,)'
     implementation 'org.opencadc:cadc-tap-server-pg:[1.1.5,)'
     implementation 'org.opencadc:cadc-adql:[1.1.5,)'
     implementation 'org.opencadc:cadc-uws:[1.1.0,2.0)'
