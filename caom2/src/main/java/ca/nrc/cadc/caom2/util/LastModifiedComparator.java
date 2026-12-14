@@ -70,7 +70,6 @@
 package ca.nrc.cadc.caom2.util;
 
 import ca.nrc.cadc.caom2.CaomEntity;
-
 import java.io.Serializable;
 import java.util.Comparator;
 

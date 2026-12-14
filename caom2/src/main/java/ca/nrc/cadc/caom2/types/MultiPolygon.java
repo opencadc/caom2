@@ -329,26 +329,21 @@ public class MultiPolygon implements Serializable {
      * Decode a previously encoded polygon. This method is supplied to aid in
      * recreating a polygon from a previously encoded byte array.
      *
-     * @param encoded
-     * byte[] of length 4 + 20 * number of vertices
+     * @param encoded byte[] of length 4 + 20 * number of vertices
      * @return the polygon
-     * @throws IllegalArgumentException
-     * if the byte array does not start with Shape.MAGIC_POLYGON
+     * @throws IllegalArgumentException if the byte array does not start with Shape.MAGIC_POLYGON
      */
     public static MultiPolygon decode(byte[] encoded) {
         int len = (encoded.length - 4 - 1) / 20; // extra 1 for trailing byte
         int magic = HexUtil.toInt(encoded, 0);
         if (magic != Shape.MAGIC_POLYGON) {
-            throw new IllegalArgumentException(
-                    "encoded array does not start with Shape.MAGIC_POLYGON");
+            throw new IllegalArgumentException("encoded array does not start with Shape.MAGIC_POLYGON");
         }
 
         MultiPolygon ret = new MultiPolygon();
         for (int i = 0; i < len; i++) {
-            double x = Double
-                    .longBitsToDouble(HexUtil.toLong(encoded, 4 + i * 20));
-            double y = Double
-                    .longBitsToDouble(HexUtil.toLong(encoded, 4 + i * 20 + 8));
+            double x = Double.longBitsToDouble(HexUtil.toLong(encoded, 4 + i * 20));
+            double y = Double.longBitsToDouble(HexUtil.toLong(encoded, 4 + i * 20 + 8));
             int s = HexUtil.toInt(encoded, 4 + i * 20 + 16);
             ret.getVertices().add(new Vertex(x, y, SegmentType.toValue(s)));
         }
@@ -359,11 +354,9 @@ public class MultiPolygon implements Serializable {
      * Encode a polygon as a byte array. This method is supplied to aid in
      * storing the polygon in binary format.
      *
-     * @param poly
-     * the polygon to encode
+     * @param poly the polygon to encode
      * @return byte[] of length 4 + 20 * number of vertices
-     * @throws IllegalArgumentException
-     * if the vertex array is null or empty
+     * @throws IllegalArgumentException if the vertex array is null or empty
      */
     public static byte[] encode(MultiPolygon poly) {
         if (poly.vertices.isEmpty()) {

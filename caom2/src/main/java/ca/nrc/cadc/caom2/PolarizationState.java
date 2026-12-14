@@ -69,11 +69,6 @@
 
 package ca.nrc.cadc.caom2;
 
-import ca.nrc.cadc.util.HexUtil;
-
-import java.io.Serializable;
-import java.util.Comparator;
-
 /**
  * Standard polarization codes for FITS WCS STOKES axis. We have added some
  * additional codes for values outside the original FITS WCS paper from the
