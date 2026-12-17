@@ -88,17 +88,20 @@ public class CvodbQueryRunner extends QueryRunner {
     @Override
     protected DataSource getUploadDataSource()
             throws Exception {
-        return getQueryDataSource();
+        // using tapuser pool means same owner as query and no need to grant select
+        log.debug("getUploadDataSource: " + CaomTapService.TAPUSER_POOL_NAME);
+        return DBUtil.findJNDIDataSource(CaomTapService.TAPUSER_POOL_NAME);
     }
 
     @Override
     protected DataSource getTapSchemaDataSource() throws Exception {
-        return getQueryDataSource();
+        log.debug("getTapSchemaDataSource: " + CaomTapService.TAPADM_POOL_NAME);
+        return DBUtil.findJNDIDataSource(CaomTapService.TAPADM_POOL_NAME);
     }
 
     @Override
     protected DataSource getQueryDataSource() throws Exception {
-        log.debug("Data Source name: " + CaomTapService.TAPUSER_POOL_NAME);
+        log.debug("getQueryDataSource: " + CaomTapService.TAPUSER_POOL_NAME);
         return DBUtil.findJNDIDataSource(CaomTapService.TAPUSER_POOL_NAME);
     }
 }
