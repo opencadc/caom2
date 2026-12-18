@@ -99,6 +99,7 @@ public class CaomTapService implements AvailabilityPlugin {
     private static final String UWSDS_WRITE_SQL = "insert into uws.JobAvailability (value) values ('T')";
 
     public static final String TAPUSER_POOL_NAME = "jdbc/tapuser";
+    public static final String TAPADM_POOL_NAME = "jdbc/tapadm";
     public static final String UWS_POOL_NAME = "jdbc/uws";
 
     public CaomTapService() {
@@ -126,6 +127,9 @@ public class CaomTapService implements AvailabilityPlugin {
             cr = new CheckDataSource(UWS_POOL_NAME, UWSDS_WRITE_SQL, true, true);
             cr.check();
 
+            cr = new CheckDataSource(TAPADM_POOL_NAME, TAP_SCHEMA_TEST);
+            cr.check();
+            
             cr = new CheckDataSource(TAPUSER_POOL_NAME, TAP_SCHEMA_TEST);
             cr.check();
 

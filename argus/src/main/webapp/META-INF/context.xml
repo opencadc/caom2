@@ -31,7 +31,7 @@
               type="javax.sql.DataSource"
               factory="org.apache.tomcat.jdbc.pool.DataSourceFactory" closeMethod="close"
               minEvictableIdleTimeMillis="60000" timeBetweenEvictionRunsMillis="30000"
-              maxWait="20000"
+              maxWait="${org.opencadc.argus.query.maxWait}"
               initialSize="0" minIdle="0" maxIdle="${org.opencadc.argus.query.maxActive}" maxActive="${org.opencadc.argus.query.maxActive}"
               username="${org.opencadc.argus.query.username}" password="${org.opencadc.argus.query.password}"
               driverClassName="org.postgresql.Driver" url="${org.opencadc.argus.query.url}"
